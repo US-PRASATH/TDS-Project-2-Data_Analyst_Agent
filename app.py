@@ -688,11 +688,11 @@ async def analyze_data(request: Request):
                     except Exception:
                         mapped[key] = result[q]
             result = mapped
-        nresult = []
-        for i in result:
-            nresult.append(result[i])
-        # return JSONResponse(content=result)
-        return nresult
+        # nresult = []
+        # for i in result:
+            # nresult.append(result[i])
+        return JSONResponse(content=result)
+        # return nresult
 
     except HTTPException as he:
         raise he
